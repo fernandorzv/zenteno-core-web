@@ -1,0 +1,111 @@
+.statement {
+  max-width: 960px;
+  color: var(--text-strong);
+  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.03em;
+}
+
+.founder {
+  flex-direction: row;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 36px;
+  padding: clamp(24px, 4vw, 40px);
+}
+
+.founder:hover {
+  transform: none;
+}
+
+.photo {
+  display: flex;
+  flex: 0 0 220px;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 4 / 5;
+  border: 1px dashed var(--color-border);
+  border-radius: var(--radius-card);
+  background: var(--color-aqua-soft);
+  font-size: var(--fs-small);
+}
+
+.founderBody {
+  flex: 1 1 420px;
+  min-width: 0;
+}
+
+.label {
+  color: var(--text-strong);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin-top: 10px;
+  color: var(--text-strong);
+  font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.role {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.bio {
+  max-width: 640px;
+  margin: 16px 0 20px;
+}
+
+.linkedin {
+  margin-top: 26px;
+}
+
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
+  gap: 28px 24px;
+  margin-top: 52px;
+  padding: 0;
+  border-top: 1px solid var(--color-border);
+  list-style: none;
+}
+
+.stage {
+  position: relative;
+  padding-top: 28px;
+}
+
+.node {
+  position: absolute;
+  top: -8px;
+  left: 0;
+  width: 14px;
+  height: 14px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-white);
+}
+
+.number {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.12em;
+}
+
+.stageName {
+  margin: 6px 0 4px;
+  color: var(--text-strong);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.stageLine {
+  font-size: 1.0625rem;
+}

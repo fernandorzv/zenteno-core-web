@@ -34,3 +34,17 @@
   font-size: 1.0625rem;
   font-weight: 500;
 }
+
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .item {
+    justify-content: flex-start;
+  }
+
+  .item + .item {
+    border-left: 0;
+  }
+}

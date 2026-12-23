@@ -102,3 +102,9 @@
   border-radius: 10px;
   background: var(--color-aqua-soft);
 }
+
+@media (max-width: 480px) {
+  .menu {
+    display: none;
+  }
+}
