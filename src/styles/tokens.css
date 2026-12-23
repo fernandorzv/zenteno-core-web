@@ -1,0 +1,79 @@
+/*
+ * Zenteno Core design tokens (v3, "health-tech premium").
+ * Every color used by the site is declared here; components never
+ * hard-code hex values.
+ */
+:root {
+  /* Palette */
+  --color-petrol: #063a50;
+  --color-petrol-deep: #042a3a;
+  --color-aqua: #e6f7f9;
+  --color-aqua-soft: #ecf5f8;
+  --color-aqua-mist: #d8eef3;
+  --color-border: #c2d5db;
+  --color-accent: #33b8e1;
+  --color-white: #ffffff;
+
+  /* Text. #4f6f79 is the darkest step of the green-grey family that keeps
+     AA contrast (>= 4.5:1) on both white and aqua backgrounds. */
+  --text-strong: var(--color-petrol);
+  --text-muted: #4f6f79;
+  --text-on-dark: var(--color-white);
+  --text-on-dark-muted: rgb(255 255 255 / 78%);
+  --text-on-dark-soft: rgb(255 255 255 / 72%);
+
+  /* Surfaces */
+  --surface-dark: radial-gradient(
+    120% 90% at 85% 0%,
+    var(--color-petrol) 0%,
+    var(--color-petrol-deep) 70%
+  );
+  --surface-aqua: linear-gradient(
+    180deg,
+    var(--color-aqua) 0%,
+    var(--color-aqua-soft) 100%
+  );
+  --glass-bg: rgb(255 255 255 / 7%);
+  --glass-bg-hover: rgb(255 255 255 / 10%);
+  --glass-border: rgb(255 255 255 / 12%);
+
+  /* Typography */
+  --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;
+  --font-mono:
+    'JetBrains Mono Variable', 'JetBrains Mono', ui-monospace, monospace;
+  --fs-h1: clamp(2.75rem, 1.6rem + 4.2vw, 4.5rem);
+  --fs-h2: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.6vw, 1.75rem);
+  --fs-body: 1.125rem;
+  --fs-small: 0.9375rem;
+  --fs-label: 0.75rem;
+  --tracking-display: -0.04em;
+  --tracking-title: -0.025em;
+
+  /* Shape */
+  --radius-section: 48px;
+  --radius-glass: 20px;
+  --radius-card: 12px;
+  --radius-pill: 999px;
+  --section-gutter: 24px;
+
+  /* Elevation */
+  --shadow-card:
+    inset 0 0 0 1px rgb(194 213 219 / 25%), 0 1px 2px rgb(6 58 80 / 5%);
+  --shadow-card-hover: 0 14px 32px rgb(6 58 80 / 10%);
+  --shadow-float: 0 30px 60px rgb(6 58 80 / 16%);
+  --shadow-primary:
+    inset 0 1px 0 rgb(255 255 255 / 18%), inset 0 0 14px rgb(51 184 225 / 18%);
+
+  /* Layout */
+  --content-width: 1180px;
+  --header-offset: 120px;
+}
+
+@media (max-width: 760px) {
+  :root {
+    --radius-section: 28px;
+    --section-gutter: 12px;
+    --header-offset: 104px;
+  }
+}
