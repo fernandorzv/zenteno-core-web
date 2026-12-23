@@ -1,0 +1,68 @@
+.hero {
+  background: var(--color-bg-muted);
+  padding-block: var(--space-section) var(--space-14);
+}
+
+.copy {
+  max-width: 880px;
+  margin-inline: auto;
+  text-align: center;
+}
+
+.title {
+  margin-top: var(--space-4);
+  font-size: var(--text-3xl);
+  line-height: 1.08;
+}
+
+.lead {
+  max-width: 640px;
+  margin: var(--space-6) auto 0;
+  color: var(--color-text-muted);
+  font-size: var(--text-lg);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+  margin-top: var(--space-8);
+}
+
+.movements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: var(--space-3);
+  max-width: 1080px;
+  margin: var(--space-14) auto 0;
+  padding: 0;
+  list-style: none;
+}
+
+.movement {
+  padding: var(--space-4);
+  background: var(--color-white);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  color: var(--color-heading);
+  text-align: center;
+}
+
+.movementLast {
+  background: var(--color-navy-800);
+  border-color: var(--color-navy-800);
+  color: var(--color-white);
+}
+
+.number {
+  display: block;
+  color: var(--color-accent);
+  font-family: var(--font-heading);
+  font-size: 0.8125rem;
+  font-weight: 700;
+}
+
+.movementLast .number {
+  color: var(--color-blue-200);
+}

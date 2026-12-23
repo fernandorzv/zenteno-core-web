@@ -1,0 +1,37 @@
+.section {
+  padding-block: var(--space-section);
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr));
+  gap: var(--space-6);
+  margin-top: var(--space-10);
+}
+
+.card {
+  padding: var(--space-8);
+  background: var(--color-bg-muted);
+  border-radius: var(--radius-lg);
+}
+
+.client {
+  color: var(--color-accent);
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.cardTitle {
+  margin-block: var(--space-2) var(--space-3);
+  font-family: var(--font-body);
+  font-size: var(--text-xl);
+}
+
+.summary {
+  color: var(--color-text-muted);
+  font-size: 0.9375rem;
+}
