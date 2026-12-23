@@ -1,0 +1,61 @@
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.head > :first-child {
+  flex: 1 1 560px;
+  min-width: 0;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  gap: 20px;
+  margin-top: 48px;
+}
+
+.card {
+  gap: 14px;
+  min-height: 300px;
+}
+
+.visual {
+  display: flex;
+  align-items: flex-end;
+  height: 96px;
+}
+
+.step {
+  color: var(--color-accent);
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.name {
+  color: var(--text-on-dark);
+  font-size: var(--fs-h3);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+}
+
+.hook {
+  flex-grow: 1;
+  color: var(--text-on-dark-muted);
+}
+
+.link {
+  color: var(--text-on-dark);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+}

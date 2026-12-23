@@ -1,9 +1,16 @@
+import { BrowserRouter, Route, Routes } from 'react-router'
+import { Layout } from './layout/Layout'
+import { HomePage } from './pages/home/HomePage'
+
 function App() {
   return (
-    <main>
-      <h1>Zenteno Core</h1>
-      <p>Sitio en construcción.</p>
-    </main>
+    <BrowserRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<HomePage />} />
+        </Route>
+      </Routes>
+    </BrowserRouter>
   )
 }
 

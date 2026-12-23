@@ -1,0 +1,47 @@
+.hero {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 32px 64px;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: calc(var(--header-offset) + 48px) clamp(20px, 5vw, 56px) 48px;
+}
+
+.title {
+  flex: 1 1 560px;
+  min-width: 0;
+  color: var(--text-strong);
+  font-size: var(--fs-h1);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+}
+
+.side {
+  flex: 1 1 360px;
+  min-width: 0;
+  max-width: 440px;
+}
+
+.label {
+  font-family: var(--font-mono);
+  font-size: var(--fs-label);
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-strong);
+}
+
+.lead {
+  margin-top: 14px;
+  font-size: 1.1875rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}

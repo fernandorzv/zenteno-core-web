@@ -1,0 +1,110 @@
+.card {
+  position: relative;
+  margin-inline: var(--section-gutter);
+  overflow: hidden;
+  border-radius: var(--radius-section);
+  background: linear-gradient(
+    140deg,
+    var(--color-aqua) 0%,
+    var(--color-aqua-soft) 45%,
+    var(--color-aqua-mist) 100%
+  );
+}
+
+/* Soft 3D glass shape in the bottom-right corner. */
+.glass {
+  position: absolute;
+  right: -90px;
+  bottom: -130px;
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle at 35% 30%,
+    rgb(255 255 255 / 95%) 0%,
+    rgb(230 247 249 / 60%) 25%,
+    rgb(51 184 225 / 28%) 60%,
+    rgb(6 58 80 / 12%) 100%
+  );
+  box-shadow:
+    inset -20px -30px 60px rgb(6 58 80 / 12%),
+    inset 20px 20px 40px rgb(255 255 255 / 70%);
+  filter: blur(2px);
+}
+
+.glow {
+  position: absolute;
+  top: -80px;
+  left: -60px;
+  width: 260px;
+  height: 260px;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(51 184 225 / 20%), transparent);
+  filter: blur(14px);
+}
+
+.stage {
+  position: relative;
+  max-width: var(--content-width);
+  height: 560px;
+  margin: 0 auto;
+}
+
+.site {
+  position: absolute;
+  top: 40px;
+  left: 372px;
+  z-index: 1;
+  width: 500px;
+}
+
+.assistant {
+  position: absolute;
+  top: 84px;
+  left: 28px;
+  z-index: 2;
+  width: 316px;
+}
+
+.missionControl {
+  position: absolute;
+  top: 170px;
+  right: 28px;
+  z-index: 2;
+  width: 350px;
+  animation-delay: -4s;
+}
+
+.float {
+  animation: float 9s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@media (max-width: 1100px) {
+  .stage {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    height: auto;
+    padding: 32px 20px;
+  }
+
+  .site,
+  .assistant,
+  .missionControl {
+    position: relative;
+    inset: auto;
+    width: min(100%, 500px);
+    animation: none;
+  }
+}
