@@ -1,0 +1,30 @@
+.section {
+  position: relative;
+  margin-top: 24px;
+}
+
+.inner {
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: clamp(64px, 8vw, 96px) clamp(20px, 5vw, 56px);
+}
+
+.white .inner {
+  padding-inline: clamp(20px, 6vw, 80px);
+}
+
+.aqua,
+.dark {
+  margin-inline: var(--section-gutter);
+  border-radius: var(--radius-section);
+  overflow: hidden;
+}
+
+.aqua {
+  background: var(--surface-aqua);
+}
+
+.dark {
+  background: var(--surface-dark);
+  color: var(--text-on-dark-muted);
+}
