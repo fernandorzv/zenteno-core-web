@@ -1,0 +1,40 @@
+.section {
+  padding-block: var(--space-section);
+  background: var(--color-bg-muted);
+}
+
+.layout {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+}
+
+.copy {
+  flex: 1 1 460px;
+  min-width: 0;
+}
+
+.title {
+  font-size: var(--text-2xl);
+}
+
+.coverage {
+  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+}
+
+.pending {
+  padding: var(--space-4) var(--space-6);
+  background: var(--color-white);
+  border: 1px dashed var(--color-gray-300);
+  border-radius: var(--radius-md);
+  color: var(--color-gray-600);
+}
