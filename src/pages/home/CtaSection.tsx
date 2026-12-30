@@ -1,26 +1,31 @@
-import { useAssistant } from '../../assistant/assistantContext'
 import { Button } from '../../components/Button'
+import { Reveal } from '../../components/Reveal'
+import { Section } from '../../components/Section'
+import { cta } from '../../data/site'
+import type { CtaContent } from '../../data/types'
+import { CtaBurstBackdrop, CtaBurstPhone } from './CtaBurst'
 import styles from './CtaSection.module.css'
 
-export function CtaSection() {
-  const { open } = useAssistant()
+type CtaSectionProps = {
+  content?: CtaContent
+}
 
+export function CtaSection({ content = cta }: CtaSectionProps) {
   return (
-    <section aria-labelledby="cta-title" className={styles.cta}>
-      <div className={styles.glow} aria-hidden="true" />
-      <div className={styles.inner}>
+    <Section tone="dark" labelledBy="cta-title" className={styles.section}>
+      <CtaBurstBackdrop />
+      <Reveal className={styles.content}>
         <h2 id="cta-title" className={styles.title}>
-          ¿No sabes por dónde empezar?
+          {content.title}
         </h2>
-        <p className={styles.text}>
-          Agenda un diagnóstico y te decimos cuál es tu primer paso.
-        </p>
+        <p className={styles.text}>{content.text}</p>
         <div className={styles.action}>
-          <Button variant="light" onClick={open}>
-            Habla con un experto
+          <CtaBurstPhone />
+          <Button to={content.to} variant="light">
+            {content.cta}
           </Button>
         </div>
-      </div>
-    </section>
+      </Reveal>
+    </Section>
   )
 }

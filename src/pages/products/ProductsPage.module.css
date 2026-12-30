@@ -1,94 +1,559 @@
-.missions {
+@keyframes panelIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.anchorSection {
+  scroll-margin-top: var(--header-offset);
+}
+
+.anchors {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.anchor {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 20px 0 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--glass-light-bg);
+  color: var(--text-strong);
+  backdrop-filter: blur(6px);
+  font-size: 16px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
+}
+
+.anchor:hover {
+  background: var(--color-white);
+}
+
+.anchorNum {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
-  gap: 20px;
-  margin-top: 44px;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--color-petrol);
+  color: var(--text-on-dark);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
 }
 
-.mission {
-  gap: 14px;
-  padding: 34px;
+.sectionHeader {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px 48px;
 }
 
-.visual {
+.headerHeading {
+  flex: 1 1 360px;
+  min-width: 0;
+}
+
+.headerText {
+  flex: 0 1 440px;
+  min-width: 0;
+  max-width: 440px;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+/* Section 01 · Modernization Route */
+
+.route {
+  position: relative;
+  margin-top: 56px;
+}
+
+.stages {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: start;
+  gap: 24px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.stage {
+  min-width: 0;
+}
+
+.stageOffset1 {
+  margin-top: 120px;
+}
+
+.stageOffset2 {
+  margin-top: 60px;
+}
+
+.stageOffset3 {
+  margin-top: 0;
+}
+
+.node {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 2px solid var(--color-accent);
+  border-radius: 50%;
+  background: var(--color-white);
+  box-shadow: var(--halo-accent);
+  color: var(--color-petrol);
+  font-family: var(--font-mono);
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+.nodeFinal {
+  background: var(--color-accent);
+  color: var(--color-petrol-deep);
+}
+
+.stageCardOuter {
+  margin-top: 20px;
+  padding: 1px;
+  border-radius: 24px;
+  background: var(--border-fade);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.stageCardOuter:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.stageCardInner {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 28px;
+  border-radius: 23px;
+  background: var(--surface-stage);
+}
+
+.missionVisual {
   display: flex;
   align-items: center;
   justify-content: center;
-  height: 90px;
-  border-radius: var(--radius-card);
+  height: 96px;
+  border-radius: 16px;
   background: var(--surface-dark);
 }
 
-.step {
-  margin-top: 8px;
-  color: var(--text-strong);
+.missionStep {
+  margin-top: 6px;
+  color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: 12px;
+  font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
-.name {
-  color: var(--text-strong);
-  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.125rem);
+.missionName {
+  color: var(--color-petrol);
+  font-size: 30px;
   font-weight: 500;
-  letter-spacing: -0.03em;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
 }
 
-.audience {
-  font-size: var(--fs-small);
-  font-weight: 600;
-}
-
-.hook {
-  color: var(--text-strong);
-  font-size: 1.3125rem;
+.missionHook {
+  color: var(--color-petrol);
+  font-size: 19px;
   font-weight: 500;
   line-height: 1.3;
 }
 
-.description {
-  flex-grow: 1;
-  font-size: 1.0625rem;
+.missionTag {
+  align-self: flex-start;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-aqua);
+  color: var(--color-petrol);
+  font-size: 13px;
+  font-weight: 500;
 }
 
-.action {
-  margin-top: 8px;
+.missionSummary {
+  color: var(--text-muted);
+  font-size: 16px;
+  line-height: 1.5;
 }
 
-.addons {
+/* Section 02 · Productivity Selector */
+
+.selector {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
-  gap: 20px;
-  margin-top: 44px;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 40px;
+  margin-top: 48px;
 }
 
-.addonTop {
+.tabList {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.tab {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 16px;
+  width: 100%;
+  min-height: 64px;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 16px;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 1.25;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease,
+    box-shadow 0.2s ease;
 }
 
-.soon {
-  padding: 4px 10px;
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  color: var(--text-strong);
+.tab:hover {
+  background: rgb(255 255 255 / 60%);
+  color: var(--color-petrol);
+}
+
+.tabActive,
+.tabActive:hover {
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-hover);
+  color: var(--color-petrol);
+}
+
+.tabIcon {
+  flex: 0 0 auto;
+}
+
+.tabText {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.tabProduct {
+  margin-top: 4px;
+  color: var(--text-muted);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.1em;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.addonName {
-  margin-top: 6px;
-  color: var(--text-strong);
-  font-size: 1.375rem;
-  font-weight: 500;
-  letter-spacing: -0.015em;
+.tabArrow {
+  flex: 0 0 auto;
+  color: var(--color-petrol);
 }
 
-.addonHook {
-  font-size: 1.0625rem;
+.panel {
+  min-height: 416px;
+  padding: 32px;
+  border-radius: 24px;
+  background: var(--color-white);
+  box-shadow: var(--shadow-card-hover);
+}
+
+.panelContent {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  animation: panelIn 0.3s ease both;
+}
+
+.panelVisual {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 140px;
+  overflow: hidden;
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--surface-dark);
+}
+
+.panelVisual img {
+  max-width: 100%;
+  height: auto;
+}
+
+.panelName {
+  margin-top: 4px;
+  color: var(--color-petrol);
+  font-size: clamp(1.75rem, 1.4rem + 1vw, 2.25rem);
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+}
+
+.panelLine {
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tag {
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tagAqua {
+  background: var(--color-aqua);
+  color: var(--color-petrol);
+}
+
+.tagApp {
+  border: 1px solid var(--color-accent);
+  color: var(--color-petrol);
+}
+
+.tagSoon {
+  border: 1px solid var(--color-border);
+  color: var(--text-muted);
+}
+
+.tagBeta {
+  background: var(--color-accent);
+  color: var(--color-petrol-deep);
+}
+
+.panelAction {
+  margin-top: 6px;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 24px;
+  margin: 28px 0 0;
+  padding: 0;
+  color: var(--text-muted);
+  font-size: 14px;
+  list-style: none;
+}
+
+.legendTerm {
+  color: var(--color-petrol);
+  font-weight: 600;
+}
+
+/* Phones and tablets: carousels replace the route and the tabs. */
+.missionCarousel {
+  --carousel-bleed: clamp(20px, 6vw, 80px);
+}
+
+.productCarousel {
+  --carousel-bleed: clamp(20px, 5vw, 56px);
+  --card-surface: var(--color-white);
+  --card-shadow: var(--shadow-card-soft);
+}
+
+.nextLink {
+  display: none;
+}
+
+@media (max-width: 899px) {
+  .legend,
+  .headerTextWide {
+    display: none;
+  }
+
+  .nextLink {
+    display: inline-flex;
+    gap: 6px;
+    margin-top: 8px;
+    color: var(--text-highlight);
+    font-weight: 600;
+    text-decoration: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .stages {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+
+  .stageOffset1,
+  .stageOffset2,
+  .stageOffset3 {
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .anchor,
+  .stageCardOuter,
+  .tab {
+    transition: none;
+  }
+
+  .stageCardOuter:hover {
+    transform: none;
+  }
+
+  .panelContent {
+    animation: none;
+  }
+}
+
+/* Phones: missions as a vertical timeline, benefit as the headline. */
+@media (max-width: 760px) {
+  .route {
+    margin-top: 32px;
+  }
+
+  .stages {
+    gap: 0;
+  }
+
+  .stage {
+    position: relative;
+    padding-bottom: 26px;
+  }
+
+  .stage:last-child {
+    padding-bottom: 0;
+  }
+
+  .stage:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 50px;
+    bottom: 6px;
+    left: 21px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-border);
+  }
+
+  .stage > div {
+    display: grid;
+    grid-template-columns: 44px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+  }
+
+  .node,
+  .nodeFinal {
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--color-border);
+    background: var(--color-white);
+    color: var(--text-highlight);
+    font-size: 0.8125rem;
+    font-weight: 500;
+    box-shadow: 0 0 0 5px var(--color-aqua);
+  }
+
+  .stageCardOuter,
+  .stageCardOuter:hover {
+    margin: 0;
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    transform: none;
+  }
+
+  .stageCardInner {
+    flex-flow: row wrap;
+    align-items: baseline;
+    gap: 0;
+    padding: 2px 0 0;
+    background: none;
+  }
+
+  .missionVisual {
+    display: none;
+  }
+
+  .missionStep,
+  .missionName {
+    margin: 0;
+    color: var(--text-highlight);
+    font-family: var(--font-mono);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    line-height: 1.5;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  .missionStep::after {
+    content: '·';
+    margin: 0 0.5em;
+  }
+
+  .missionHook {
+    flex-basis: 100%;
+    margin-top: 4px;
+    font-size: 1.375rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+  }
+
+  .missionSummary {
+    flex-basis: 100%;
+    order: 1;
+    margin-top: 6px;
+  }
+
+  .missionTag {
+    order: 2;
+    margin-top: 10px;
+    padding: 4px 10px;
+    font-size: 12px;
+    font-weight: 600;
+  }
 }

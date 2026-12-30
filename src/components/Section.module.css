@@ -28,3 +28,19 @@
   background: var(--surface-dark);
   color: var(--text-on-dark-muted);
 }
+
+/* Phones: tighter vertical rhythm. Plain bands need less air than cards,
+   and two plain bands in a row share their gap. */
+@media (max-width: 760px) {
+  .inner {
+    padding-block: 48px;
+  }
+
+  .white .inner {
+    padding-block: 40px;
+  }
+
+  .white + .white {
+    margin-top: 0;
+  }
+}

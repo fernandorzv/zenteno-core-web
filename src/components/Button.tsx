@@ -2,7 +2,7 @@ import type { ReactNode } from 'react'
 import { Link } from 'react-router'
 import styles from './Button.module.css'
 
-type Variant = 'primary' | 'secondary' | 'light'
+type Variant = 'primary' | 'secondary' | 'light' | 'glass'
 
 type CommonProps = {
   children: ReactNode

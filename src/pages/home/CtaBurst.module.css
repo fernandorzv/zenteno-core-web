@@ -1,0 +1,213 @@
+.backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--surface-cta);
+  pointer-events: none;
+}
+
+/* Grain, as in the hero and footer. */
+.backdrop::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--texture-noise);
+}
+
+/* Keeps the copy readable where the rays cross it (desktop). */
+.backdrop::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 55% 90% at 12% 50%,
+    var(--hero-scrim-strong),
+    transparent 75%
+  );
+}
+
+.desktop {
+  display: none;
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.phone {
+  position: absolute;
+  top: calc(50% - 290px);
+  left: 50%;
+  z-index: -1;
+  width: 420px;
+  max-width: none;
+  height: 600px;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+@media (min-width: 760px) {
+  .desktop {
+    display: block;
+  }
+
+  .phone {
+    display: none;
+  }
+}
+
+@media (max-width: 759px) {
+  .backdrop::before {
+    display: none;
+  }
+}
+
+.stopLine {
+  stop-color: var(--hero-line);
+}
+
+.stopAccent {
+  stop-color: var(--color-accent);
+}
+
+.stopBright {
+  stop-color: var(--hero-bright);
+}
+
+.rays line {
+  stroke-width: 0.8;
+}
+
+.links {
+  stroke: var(--hero-line);
+  stroke-width: 0.8;
+  opacity: 0.28;
+}
+
+.spokes line {
+  stroke-width: 1.2;
+}
+
+.dust {
+  fill: var(--hero-bright);
+}
+
+.secondary {
+  fill: var(--hero-line);
+  opacity: 0.7;
+}
+
+.node {
+  fill: var(--color-white);
+}
+
+.halo {
+  fill: var(--color-accent);
+  opacity: 0.3;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.pulse {
+  stroke: var(--color-white);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 1.2;
+  stroke-dashoffset: 0.1;
+  opacity: 0;
+}
+
+.ring {
+  fill: none;
+  stroke: var(--hero-bright);
+  stroke-width: 1;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.coreGlow {
+  fill: var(--hero-line);
+  opacity: 0.35;
+  filter: blur(6px);
+}
+
+.coreDisc {
+  fill: var(--color-white);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .pulse {
+    animation: pulse 9s linear infinite;
+  }
+
+  .halo {
+    animation: twinkle 5s ease-in-out infinite;
+  }
+
+  .ring {
+    animation: ring 4.5s ease-out infinite;
+  }
+
+  .ringLate {
+    animation-delay: 2.25s;
+  }
+
+  .spin {
+    animation: spin 240s linear infinite;
+  }
+}
+
+@keyframes pulse {
+  0% {
+    stroke-dashoffset: 0.1;
+    opacity: 0;
+  }
+
+  2% {
+    opacity: 1;
+  }
+
+  20% {
+    stroke-dashoffset: -1;
+    opacity: 1;
+  }
+
+  22%,
+  100% {
+    stroke-dashoffset: -1;
+    opacity: 0;
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.7);
+    opacity: 0.18;
+  }
+
+  50% {
+    transform: scale(1.4);
+    opacity: 0.42;
+  }
+}
+
+@keyframes ring {
+  0% {
+    transform: scale(0.6);
+    opacity: 0.55;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

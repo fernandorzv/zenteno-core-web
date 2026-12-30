@@ -1,39 +1,42 @@
 import { Link } from 'react-router'
-import { brand, contact, nav, productNames } from '../data/site'
+import { brand, contact, footer, nav } from '../data/site'
 import markWhite from '../assets/zenteno-core-mark-white.png'
+import { FooterHorizon } from './FooterHorizon'
 import styles from './Footer.module.css'
 
 const companyLinks = nav.filter((item) =>
   ['/servicios', '/nosotros', '/contacto'].includes(item.to),
 )
 
+/** Classic, compact footer: brand plus three short columns, legal line below. */
 export function Footer() {
   return (
     <footer className={styles.footer}>
+      <FooterHorizon />
       <div className={styles.inner}>
-        <div className={styles.columns}>
+        <div className={styles.cols}>
           <div className={styles.brand}>
-            <p className={styles.wordmark}>
-              <img src={markWhite} alt="" width={40} height={40} />
+            <Link to="/" className={styles.wordmark}>
+              <img src={markWhite} alt="" width={32} height={32} />
               ZENTENO CORE
-            </p>
+            </Link>
             <p className={styles.tagline}>{brand.tagline}</p>
           </div>
 
-          <div>
+          <div className={styles.col}>
             <h2 className={styles.heading}>Productos</h2>
             <ul className={styles.list}>
-              {productNames.map((name) => (
-                <li key={name}>
-                  <Link to="/productos" className={styles.link}>
-                    {name}
+              {footer.products.map((product) => (
+                <li key={product.to}>
+                  <Link to={product.to} className={styles.link}>
+                    {product.title}
                   </Link>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
+          <div className={styles.col}>
             <h2 className={styles.heading}>Empresa</h2>
             <ul className={styles.list}>
               {companyLinks.map((item) => (
@@ -46,7 +49,7 @@ export function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className={`${styles.col} ${styles.contactCol}`}>
             <h2 className={styles.heading}>Contacto</h2>
             <ul className={styles.list}>
               <li>
@@ -64,16 +67,26 @@ export function Footer() {
                   </a>
                 </li>
               )}
-              <li>{contact.location}</li>
+              <li className={styles.muted}>{footer.location}</li>
             </ul>
           </div>
         </div>
 
-        <div className={styles.bottom}>
+        <div className={styles.legal}>
           <span>© {new Date().getFullYear()} Zenteno Core</span>
           {contact.privacyNotice && (
             <a href={contact.privacyNotice} className={styles.link}>
               Aviso de privacidad
+            </a>
+          )}
+          {contact.linkedin && (
+            <a
+              href={contact.linkedin}
+              className={styles.link}
+              target="_blank"
+              rel="noreferrer"
+            >
+              LinkedIn
             </a>
           )}
         </div>

@@ -1,61 +1,230 @@
-.head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px;
+@keyframes drawLine {
+  from {
+    stroke-dashoffset: 420;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
-.head > :first-child {
-  flex: 1 1 560px;
+@keyframes orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.35fr);
+  align-items: center;
+  gap: 28px;
+}
+
+.intro {
   min-width: 0;
+}
+
+.lead {
+  margin-top: 16px;
+  color: var(--text-on-dark-muted);
+  font-size: 1.0625rem;
+}
+
+.action {
+  margin-top: 28px;
 }
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 20px;
-  margin-top: 48px;
 }
 
-.card {
-  gap: 14px;
-  min-height: 300px;
+.cardOuter {
+  display: block;
+  height: 100%;
+  padding: 1px;
+  border-radius: 24px;
+  background: var(--border-glow);
+}
+
+.cardOuter {
+  color: inherit;
+  text-decoration: none;
+  transition: transform 0.35s ease;
+}
+
+.cardOuter:hover {
+  transform: translateY(-6px);
+}
+
+.cardInner {
+  position: relative;
+  overflow: hidden;
+  padding: 26px;
+  border-radius: 23px;
+  background: var(--color-petrol);
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.cardInner::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--overlay-cyan);
+  opacity: 0.12;
+  pointer-events: none;
+  transition: opacity 0.35s ease;
+}
+
+.cardOuter:hover .cardInner::before {
+  opacity: 0.26;
+}
+
+.visual,
+.cardKey,
+.cardTitle,
+.cardLine,
+.products,
+.cardCta {
+  position: relative;
+  z-index: 1;
 }
 
 .visual {
-  display: flex;
-  align-items: flex-end;
-  height: 96px;
+  height: 110px;
+  margin-bottom: 18px;
 }
 
-.step {
+.visualSvg {
+  display: block;
+  width: 100%;
+  height: 110px;
+}
+
+.drawLine {
+  stroke-dasharray: 420;
+  stroke-dashoffset: 420;
+}
+
+[data-reveal='in'] .drawLine {
+  animation: drawLine 1.6s ease forwards;
+}
+
+.orbitGroup {
+  transform-box: view-box;
+  transform-origin: 140px 55px;
+  animation: orbit 24s linear infinite;
+}
+
+.cardKey {
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.name {
-  color: var(--text-on-dark);
-  font-size: var(--fs-h3);
+  font-size: 12px;
   font-weight: 500;
-  letter-spacing: -0.02em;
+  letter-spacing: 0.12em;
 }
 
-.hook {
-  flex-grow: 1;
+.cardTitle {
+  margin-top: 8px;
+  color: var(--color-white);
+  font-size: 1.375rem;
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: var(--tracking-title);
+}
+
+.cardLine {
+  margin-top: 8px;
   color: var(--text-on-dark-muted);
+  font-size: 0.9375rem;
+  line-height: 1.5;
 }
 
-.link {
-  color: var(--text-on-dark);
-  font-size: var(--fs-small);
+.products {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.productChip {
+  padding: 5px 11px;
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 10%);
+  color: var(--color-white);
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.cardCta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--color-white);
+  font-size: 0.9375rem;
   font-weight: 600;
-  text-decoration: none;
 }
 
-.link:hover {
-  text-decoration: underline;
+@media (max-width: 940px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 560px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cardOuter,
+  .cardInner::before {
+    transition: none;
+  }
+
+  .cardOuter:hover {
+    transform: none;
+  }
+
+  .drawLine,
+  [data-reveal='in'] .drawLine {
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .orbitGroup {
+    animation: none;
+  }
+}
+
+.phone {
+  display: none;
+}
+
+/* Phones: each path starts from the client's situation; no extra CTA. */
+@media (max-width: 760px) {
+  .visual,
+  .products,
+  .intro .action,
+  .wide {
+    display: none;
+  }
+
+  .phone {
+    display: inline;
+  }
 }

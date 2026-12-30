@@ -1,138 +1,76 @@
-import type { FormEvent } from 'react'
-import { useAssistant } from '../../assistant/assistantContext'
-import { Button } from '../../components/Button'
-import { Section } from '../../components/Section'
-import { contact, missions, pageIntros } from '../../data/site'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { PageIntro } from '../../layout/PageIntro'
+import { GuidedChat } from '../../assistant/GuidedChat'
+import { Reveal } from '../../components/Reveal'
+import { assistant, contact, contactPage } from '../../data/site'
+import { FaqSection } from '../home/FaqSection'
+import markWhite from '../../assets/zenteno-core-mark-white.png'
 import styles from './ContactPage.module.css'
 
-const fields = [
-  { name: 'nombre', label: 'Nombre', type: 'text', autoComplete: 'name' },
-  {
-    name: 'empresa',
-    label: 'Empresa',
-    type: 'text',
-    autoComplete: 'organization',
-  },
-  { name: 'correo', label: 'Correo', type: 'email', autoComplete: 'email' },
-  { name: 'telefono', label: 'Teléfono', type: 'tel', autoComplete: 'tel' },
-] as const
-
 /**
- * There is no backend yet, so the form composes an email in the visitor's
- * own mail app. No endpoint or token lives in the frontend.
+ * Contact is the conversation itself: the same guided chat as the assistant
+ * (and the WhatsApp Business greeting), embedded in the page. On desktop the
+ * intro and the chat sit side by side and the chat fits the viewport, so its
+ * fields never fall below the fold.
  */
-function openMailDraft(event: FormEvent<HTMLFormElement>) {
-  event.preventDefault()
-  const data = new FormData(event.currentTarget)
-  const value = (key: string) => String(data.get(key) ?? '').trim()
-  const subject = `Diagnóstico · ${value('empresa') || value('nombre')}`
-  const body = [
-    `Nombre: ${value('nombre')}`,
-    `Empresa: ${value('empresa')}`,
-    `Correo: ${value('correo')}`,
-    `Teléfono: ${value('telefono')}`,
-    `Necesidad: ${value('necesidad')}`,
-    '',
-    value('mensaje'),
-  ].join('\n')
-  window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-}
-
 export function ContactPage() {
-  useDocumentTitle('Contacto')
-  const { open } = useAssistant()
-
   return (
     <>
-      <PageIntro {...pageIntros.contacto} />
+      <section aria-labelledby="page-title" className={styles.hero}>
+        <div className={styles.glow} aria-hidden="true" />
+        <div className={styles.heroInner}>
+          <div className={styles.intro}>
+            <p className={styles.heroLabel}>{contactPage.hero.label}</p>
+            <h1 id="page-title" className={styles.heroTitle}>
+              {contactPage.hero.title}
+            </h1>
+            <p className={styles.heroText}>{contactPage.hero.text}</p>
+            <ol className={styles.steps}>
+              {contactPage.steps.map((step) => (
+                <li key={step.title}>
+                  <strong>{step.title}</strong>
+                  <span>{step.text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
 
-      <Section label="Formulario de contacto">
-        <div className={styles.layout}>
-          <form className={styles.form} onSubmit={openMailDraft}>
-            {fields.map((field) => (
-              <div key={field.name} className={styles.field}>
-                <label htmlFor={field.name} className={styles.label}>
-                  {field.label}
-                </label>
-                <input
-                  id={field.name}
-                  name={field.name}
-                  type={field.type}
-                  autoComplete={field.autoComplete}
-                  required={field.name !== 'telefono'}
-                  className={styles.input}
-                />
+          <Reveal className={styles.chatCard}>
+            <div className={styles.chatHead}>
+              <span className={styles.avatar}>
+                <img src={markWhite} alt="" width={22} height={22} />
+              </span>
+              <div>
+                <p className={styles.chatTitle}>{assistant.name}</p>
+                <p className={styles.chatStatus}>
+                  <span className={styles.dot} aria-hidden="true" />
+                  {assistant.status}
+                </p>
               </div>
-            ))}
-            <div className={`${styles.field} ${styles.wide}`}>
-              <label htmlFor="necesidad" className={styles.label}>
-                ¿Qué necesitas?
-              </label>
-              <select
-                id="necesidad"
-                name="necesidad"
-                required
-                defaultValue=""
-                className={styles.input}
-              >
-                <option value="" disabled>
-                  Selecciona una opción
-                </option>
-                {missions.map((mission) => (
-                  <option key={mission.id}>{mission.name}</option>
-                ))}
-                <option>Otro</option>
-              </select>
             </div>
-            <div className={`${styles.field} ${styles.wide}`}>
-              <label htmlFor="mensaje" className={styles.label}>
-                Mensaje
-              </label>
-              <textarea
-                id="mensaje"
-                name="mensaje"
-                rows={5}
-                className={`${styles.input} ${styles.textarea}`}
-              />
+            <div id="chat" data-assistant-clear>
+              <GuidedChat variant="page" />
             </div>
-            <div className={styles.wide}>
-              <Button type="submit">Enviar</Button>
-              <p className={styles.hint}>
-                Se abrirá tu aplicación de correo con el mensaje listo para
-                enviar.
-              </p>
-            </div>
-          </form>
+          </Reveal>
 
-          <aside className={styles.aside} aria-label="Otros canales">
-            <div>
-              <p className={styles.asideLabel}>Correo</p>
-              <a href={`mailto:${contact.email}`} className={styles.email}>
+          <div className={styles.directBox}>
+            <p className={styles.direct}>
+              {contactPage.directLead}{' '}
+              <a href={`mailto:${contact.email}`} className={styles.directLink}>
                 {contact.email}
               </a>
-            </div>
+            </p>
             {contact.whatsapp && (
-              <div>
-                <p className={styles.asideLabel}>WhatsApp</p>
-                <a
-                  href={`https://wa.me/${contact.whatsapp}`}
-                  className={styles.email}
-                >
-                  Escríbenos por WhatsApp
-                </a>
-              </div>
+              <a
+                href={`https://wa.me/${contact.whatsapp}`}
+                className={styles.whatsapp}
+              >
+                {contactPage.whatsappCta}
+              </a>
             )}
-            <p className={styles.coverage}>{contact.coverage}</p>
-            <div className={styles.asideAction}>
-              <Button variant="light" onClick={open}>
-                Habla con el asistente
-              </Button>
-            </div>
-          </aside>
+          </div>
         </div>
-      </Section>
+      </section>
+
+      <FaqSection label={contactPage.faq.label} title={contactPage.faq.title} />
     </>
   )
 }

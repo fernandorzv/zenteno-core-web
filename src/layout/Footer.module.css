@@ -1,52 +1,181 @@
 .footer {
-  margin: 24px var(--section-gutter);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 24px var(--section-gutter) var(--section-gutter);
   border-radius: var(--radius-section);
-  background: var(--surface-dark);
+  background: var(--surface-footer);
   color: var(--text-on-dark-soft);
   font-size: var(--fs-small);
+}
+
+/* Planet horizon with a travelling golden glint (FooterHorizon). */
+.horizon {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.stars,
+.planet {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.stars {
+  opacity: 0.6;
+  will-change: opacity;
+  animation: twinkle 5s ease-in-out infinite;
+}
+
+.stars:nth-child(2) {
+  animation-delay: -1.7s;
+}
+
+.stars:nth-child(3) {
+  animation-delay: -3.4s;
+}
+
+.stars circle {
+  fill: #e9fbff;
+}
+
+/* The comet (FooterHorizon). The rim uses pathLength 1000; its visible part
+   is about 705–795 on desktop and 734–766 on phones. --head runs from just
+   before the visible part to past it plus the trail, then rests 1 s:
+   9.5 s across + 1 s of calm = 10.5 s. */
+@property --head {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 700;
+}
+
+.comet {
+  --from: 695;
+  --to: 840;
+  --trail: 42;
+  animation: comet 10.5s infinite;
+}
+
+.trail,
+.head {
+  fill: none;
+  stroke-linecap: round;
+}
+
+/* Each layer ends at the head and is a bit longer than the last. */
+.trail {
+  stroke: #ffd66b;
+  stroke-width: 2.2;
+  stroke-opacity: 0.1;
+  stroke-dasharray: calc(var(--trail) * var(--share)) 2000;
+  stroke-dashoffset: calc(var(--trail) * var(--share) - var(--head));
+}
+
+.head {
+  stroke: #fff3c4;
+  stroke-width: 2;
+  stroke-dasharray: 2.5 2000;
+  stroke-dashoffset: calc(2.5 - var(--head));
+}
+
+/* Soft glow around the head: a wider, faint stroke (no filters). */
+.headGlow {
+  fill: none;
+  stroke: #ffd66b;
+  stroke-width: 8;
+  stroke-opacity: 0.25;
+  stroke-linecap: round;
+  stroke-dasharray: 6 2000;
+  stroke-dashoffset: calc(6 - var(--head));
+}
+
+@keyframes comet {
+  0% {
+    --head: var(--from);
+    animation-timing-function: cubic-bezier(0.35, 0, 0.65, 1);
+  }
+  90.5%,
+  100% {
+    --head: var(--to);
+  }
+}
+
+@media (max-width: 760px) {
+  .comet {
+    --from: 728;
+    --to: 786;
+    --trail: 17;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .stars {
+    animation: none;
+  }
+
+  /* The comet rests at the top of the rim. */
+  .comet {
+    --head: 760;
+    animation: none;
+  }
 }
 
 .inner {
   max-width: var(--content-width);
   margin: 0 auto;
-  padding: 64px clamp(24px, 5vw, 56px) 36px;
+  padding: 32px clamp(22px, 4vw, 56px) 18px;
 }
 
-.columns {
+.cols {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr));
-  gap: 40px;
+  grid-template-columns: 1.5fr 1fr 1fr 1.4fr;
+  gap: 24px;
 }
 
 .wordmark {
   display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
   color: var(--text-on-dark);
-  font-size: 1.125rem;
+  font-size: 0.9375rem;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
+  text-decoration: none;
 }
 
 .tagline {
-  max-width: 260px;
-  margin-top: 18px;
+  max-width: 280px;
+  margin-top: 10px;
+  color: var(--text-on-dark-soft);
+  font-size: 0.9375rem;
+  line-height: 1.35;
 }
 
 .heading {
-  margin-bottom: 16px;
+  margin-bottom: 10px;
   color: var(--color-accent);
   font-family: var(--font-mono);
-  font-size: var(--fs-label);
+  font-size: 0.6875rem;
   font-weight: 500;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
 }
 
 .list {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 6px;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
@@ -54,20 +183,62 @@
 .link {
   color: var(--text-on-dark-soft);
   text-decoration: none;
+  transition: color 0.2s ease;
 }
 
 .link:hover {
-  color: var(--text-on-dark);
-  text-decoration: underline;
+  color: var(--color-white);
 }
 
-.bottom {
+.wordmark:focus-visible,
+.link:focus-visible {
+  border-radius: 6px;
+  outline: 2px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+.muted {
+  color: var(--text-on-dark-muted);
+}
+
+.legal {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 20px;
-  margin-top: 48px;
-  /* Leaves room for the floating assistant button. */
-  padding: 20px 88px 0 0;
+  gap: 6px 20px;
+  margin-top: 22px;
+  padding-top: 12px;
   border-top: 1px solid var(--glass-border);
+  color: var(--text-on-dark-muted);
+  font-size: 0.8125rem;
+}
+
+@media (max-width: 699px) {
+  .cols {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 16px;
+  }
+
+  .brand,
+  .contactCol {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner {
+    padding: 24px 20px 16px;
+  }
+
+  /* On phones the logo is enough; the slogan lives in the hero. */
+  .tagline {
+    display: none;
+  }
+
+  .cols {
+    gap: 18px 16px;
+  }
+
+  .legal {
+    margin-top: 18px;
+  }
 }

@@ -1,17 +1,39 @@
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
 .hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  margin: 16px var(--section-gutter) 0;
+  padding: 56px 22px 48px;
+  border-radius: var(--radius-section);
+  background: var(--hero-base);
+  color: var(--text-on-dark-muted);
+  animation: heroIn 0.8s ease both;
+}
+
+.top {
   display: flex;
   flex-wrap: wrap;
   align-items: flex-end;
-  gap: 32px 64px;
-  max-width: 1280px;
+  gap: 24px 64px;
+  max-width: var(--content-width);
   margin: 0 auto;
-  padding: calc(var(--header-offset) + 48px) clamp(20px, 5vw, 56px) 48px;
 }
 
 .title {
-  flex: 1 1 560px;
+  flex: 1 1 520px;
   min-width: 0;
-  color: var(--text-strong);
+  color: var(--text-on-dark);
   font-size: var(--fs-h1);
   font-weight: 500;
   line-height: 1;
@@ -20,7 +42,7 @@
 }
 
 .side {
-  flex: 1 1 360px;
+  flex: 1 1 340px;
   min-width: 0;
   max-width: 440px;
 }
@@ -31,17 +53,94 @@
   font-weight: 500;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--text-strong);
+  color: var(--hero-line);
 }
 
 .lead {
-  margin-top: 14px;
-  font-size: 1.1875rem;
+  margin-top: 12px;
+  font-size: 1.125rem;
 }
 
 .actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
-  margin-top: 28px;
+  gap: 10px;
+  margin-top: 24px;
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 16px;
+  margin: 18px 0 0;
+  padding: 0;
+  list-style: none;
+  color: var(--text-on-dark-soft);
+  font-size: var(--fs-small);
+}
+
+.trust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.trust span {
+  color: var(--hero-line);
+  font-weight: 700;
+}
+
+@media (max-width: 520px) {
+  .actions > * {
+    flex: 1 1 100%;
+  }
+}
+
+@media (min-width: 521px) and (max-width: 899px) {
+  .top > * {
+    max-width: 70%;
+  }
+}
+
+@media (min-width: 900px) {
+  .hero {
+    display: flex;
+    align-items: center;
+    min-height: 560px;
+    padding: 88px 56px 72px;
+  }
+
+  .top {
+    display: block;
+    width: 100%;
+  }
+
+  .top > * {
+    max-width: 600px;
+  }
+
+  .title {
+    font-size: clamp(3rem, 5vw, 4.25rem);
+  }
+
+  .side {
+    max-width: 520px;
+    margin-top: 28px;
+  }
+}
+
+@media (min-width: 900px) and (max-width: 1199px) {
+  .top > * {
+    max-width: 470px;
+  }
+
+  .title {
+    font-size: 3.25rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero {
+    animation: none;
+  }
 }

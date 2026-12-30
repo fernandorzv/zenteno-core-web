@@ -1,0 +1,109 @@
+.layer {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dots {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle, var(--intro-dot) 1px, transparent 1.3px) 0
+    0 / 26px 26px;
+  mask-image: linear-gradient(#000, transparent 75%);
+}
+
+.bokeh {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--intro-bokeh), transparent 70%);
+  filter: blur(4px);
+}
+
+.wave {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  max-width: none;
+  height: 150px;
+  mask-image: linear-gradient(to bottom, transparent, #000 35%);
+}
+
+.lines {
+  fill: none;
+  stroke: var(--color-petrol);
+  stroke-width: 1;
+}
+
+.nodes {
+  fill: var(--text-highlight);
+}
+
+.core {
+  fill: var(--color-white);
+  stroke: var(--color-accent);
+  stroke-width: 1.5;
+}
+
+.halo {
+  fill: var(--color-accent);
+  opacity: 0.25;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .drift {
+    animation: drift 40s linear infinite;
+  }
+
+  .halo {
+    animation: twinkle 6s ease-in-out infinite;
+  }
+
+  .bokeh {
+    animation: float 9s ease-in-out infinite alternate;
+  }
+}
+
+/* Moves exactly one wave period, so the loop has no seam. */
+@keyframes drift {
+  to {
+    transform: translateX(-720px);
+  }
+}
+
+@keyframes twinkle {
+  0%,
+  100% {
+    transform: scale(0.6);
+    opacity: 0.12;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0.35;
+  }
+}
+
+@keyframes float {
+  to {
+    transform: translate(-14px, -8px) scale(1.15);
+    opacity: 0.6;
+  }
+}
+
+@media (min-width: 760px) {
+  .wave {
+    height: 220px;
+  }
+}
+
+@media (min-width: 900px) {
+  .wave {
+    height: 260px;
+  }
+}

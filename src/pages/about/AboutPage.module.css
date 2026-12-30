@@ -1,111 +1,350 @@
-.statement {
-  max-width: 960px;
-  color: var(--text-strong);
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.03em;
+/* Story */
+
+.story {
+  max-width: 720px;
+  margin: 0 auto;
+  text-align: center;
 }
 
-.founder {
-  flex-direction: row;
-  flex-wrap: wrap;
-  align-items: flex-start;
-  gap: 36px;
-  padding: clamp(24px, 4vw, 40px);
+.storyParagraph {
+  margin-top: 18px;
+  color: var(--text-muted);
+  font-size: 19px;
+  line-height: 1.6;
 }
 
-.founder:hover {
-  transform: none;
+/* Values */
+
+.valuesHead {
+  text-align: center;
 }
 
-.photo {
-  display: flex;
-  flex: 0 0 220px;
-  align-items: center;
-  justify-content: center;
-  aspect-ratio: 4 / 5;
-  border: 1px dashed var(--color-border);
-  border-radius: var(--radius-card);
-  background: var(--color-aqua-soft);
-  font-size: var(--fs-small);
+.valuesLead {
+  max-width: 600px;
+  margin: 16px auto 0;
+  color: var(--text-muted);
+  font-size: 18px;
 }
 
-.founderBody {
-  flex: 1 1 420px;
-  min-width: 0;
-}
-
-.label {
-  color: var(--text-strong);
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-}
-
-.name {
-  margin-top: 10px;
-  color: var(--text-strong);
-  font-size: clamp(1.875rem, 1.5rem + 1.2vw, 2.5rem);
-  font-weight: 500;
-  letter-spacing: -0.03em;
-}
-
-.role {
-  margin-top: 2px;
-  font-weight: 600;
-}
-
-.bio {
-  max-width: 640px;
-  margin: 16px 0 20px;
-}
-
-.linkedin {
-  margin-top: 26px;
-}
-
-.timeline {
+.valuesGrid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 190px), 1fr));
-  gap: 28px 24px;
-  margin-top: 52px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 40px;
+  margin: 48px 0 0;
   padding: 0;
-  border-top: 1px solid var(--color-border);
   list-style: none;
 }
 
-.stage {
+.valueItem {
   position: relative;
-  padding-top: 28px;
+  padding-block: 40px;
 }
 
-.node {
+.valueItem::after {
+  content: '';
   position: absolute;
-  top: -8px;
+  right: -40px;
+  bottom: 0;
   left: 0;
-  width: 14px;
-  height: 14px;
-  border: 2px solid var(--color-accent);
+  height: 1px;
+  background: var(--border-divider);
+}
+
+.valueInner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.valueCircle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 56px;
+  border: 1px solid var(--color-border);
   border-radius: 50%;
-  background: var(--color-white);
+  background: var(--color-aqua);
+  color: var(--color-petrol);
 }
 
-.number {
-  font-family: var(--font-mono);
-  font-size: var(--fs-label);
-  letter-spacing: 0.12em;
-}
-
-.stageName {
-  margin: 6px 0 4px;
-  color: var(--text-strong);
-  font-size: 1.5rem;
+.valueTitle {
+  margin-top: 18px;
+  color: var(--color-petrol);
+  font-size: 22px;
   font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.valueText {
+  max-width: 280px;
+  margin: 8px auto 0;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+/* Title and text stay stacked in both layouts. */
+.valueBody {
+  min-width: 0;
+}
+
+/* Method */
+
+.methodGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  align-items: start;
+  gap: 40px 64px;
+}
+
+.methodSticky {
+  position: sticky;
+  top: 120px;
+}
+
+.methodText {
+  max-width: 420px;
+  margin-top: 16px;
+  color: var(--text-muted);
+  font-size: 18px;
+  line-height: 1.55;
+}
+
+.methodAction {
+  margin-top: 28px;
+}
+
+.methodList {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.methodItem {
+  margin-bottom: 16px;
+}
+
+.methodItem:last-child {
+  margin-bottom: 0;
+}
+
+.methodCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 20px;
+  padding: 28px;
+  border: 1px solid var(--color-aqua);
+  border-radius: 24px;
+  background: var(--surface-stage);
+  box-shadow: var(--shadow-card);
+}
+
+.methodNumber {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 48px;
+  height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-aqua);
+  color: var(--color-petrol);
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.methodCardBody {
+  min-width: 0;
+}
+
+.methodName {
+  color: var(--color-petrol);
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 1.2;
   letter-spacing: -0.02em;
 }
 
-.stageLine {
-  font-size: 1.0625rem;
+.methodLine {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+@media (min-width: 900px) {
+  .valueItem:nth-child(3n)::after {
+    right: 0;
+  }
+
+  .valueItem:nth-child(n + 4)::after {
+    display: none;
+  }
+}
+
+@media (max-width: 899px) {
+  .valuesGrid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .valueItem:nth-child(2n)::after {
+    right: 0;
+  }
+
+  .valueItem:nth-child(n + 5)::after {
+    display: none;
+  }
+
+  .methodGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .methodSticky {
+    position: static;
+  }
+}
+
+/* Phones: the five movements as a compact vertical timeline. */
+@media (max-width: 760px) {
+  .methodItem {
+    position: relative;
+    margin-bottom: 0;
+    padding-bottom: 18px;
+  }
+
+  .methodItem:last-child {
+    padding-bottom: 0;
+  }
+
+  .methodItem:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    top: 44px;
+    bottom: 4px;
+    left: 18px;
+    width: 2px;
+    border-radius: 2px;
+    background: var(--color-border);
+  }
+
+  .methodCard {
+    align-items: center;
+    gap: 16px;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .methodNumber {
+    width: 38px;
+    height: 38px;
+    background: var(--color-white);
+    color: var(--text-highlight);
+    font-size: 12px;
+    font-weight: 500;
+    box-shadow: 0 0 0 5px var(--color-aqua);
+  }
+
+  .methodCardBody {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: 2px 10px;
+  }
+
+  .methodName {
+    font-size: 19px;
+    font-weight: 600;
+  }
+
+  .methodLine {
+    margin: 0;
+    font-size: 15px;
+  }
+}
+
+/* Phones and tablets: left-aligned reading and values as compact cards.
+   Desktop is untouched. */
+@media (max-width: 899px) {
+  .story,
+  .valuesHead {
+    max-width: 640px;
+    margin: 0;
+    text-align: left;
+  }
+
+  .storyParagraph {
+    font-size: 17px;
+    line-height: 1.55;
+  }
+
+  .valuesLead {
+    margin: 12px 0 0;
+    font-size: 17px;
+  }
+
+  .valuesGrid {
+    gap: 12px;
+    margin-top: 32px;
+  }
+
+  .valueItem {
+    display: flex;
+    padding: 0;
+  }
+
+  .valueItem::after {
+    display: none;
+  }
+
+  .valueInner {
+    flex: 1;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 18px 16px;
+    border: 1px solid var(--border-card-soft);
+    border-radius: 20px;
+    background: var(--surface-stage);
+    text-align: left;
+  }
+
+  .valueCircle {
+    flex: 0 0 auto;
+    width: 44px;
+    height: 44px;
+    border: 1px solid var(--border-card-soft);
+    border-radius: 14px;
+    background: var(--color-white);
+  }
+
+  .valueCircle svg {
+    width: 22px;
+    height: 22px;
+  }
+
+  .valueTitle {
+    margin-top: 0;
+    font-size: 17px;
+    font-weight: 600;
+  }
+
+  .valueText {
+    max-width: none;
+    margin: 4px 0 0;
+    font-size: 15px;
+    line-height: 1.4;
+  }
+}
+
+@media (max-width: 599px) {
+  .valuesGrid {
+    grid-template-columns: 1fr;
+  }
 }

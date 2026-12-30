@@ -1,26 +1,48 @@
 .header {
-  position: fixed;
-  top: 24px;
-  left: 50%;
-  z-index: 40;
-  width: min(var(--content-width), calc(100% - 32px));
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-pill);
-  background: rgb(255 255 255 / 94%);
-  box-shadow: 0 4px 16px rgb(6 58 80 / 6%);
-  transform: translateX(-50%);
-  backdrop-filter: blur(10px);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  padding: 28px 16px 0;
+  pointer-events: none;
   transition:
-    box-shadow 0.25s ease,
-    border-radius 0.2s ease;
+    padding-top 0.3s ease,
+    transform 0.4s ease;
 }
 
-.scrolled {
-  box-shadow: 0 10px 30px rgb(6 58 80 / 12%);
+.compact {
+  padding-top: 10px;
 }
 
-.expanded {
-  border-radius: 28px;
+.hidden {
+  transform: translateY(-130%);
+}
+
+.pill {
+  pointer-events: auto;
+  max-width: var(--content-width);
+  margin: 0 auto;
+  padding: 14px 14px 14px 28px;
+  border: 1px solid var(--color-aqua);
+  border-radius: 100px;
+  background: linear-gradient(#f7feff, var(--color-white));
+  box-shadow:
+    inset 0 -1px 0.5px rgba(106, 168, 187, 0.3),
+    inset 0 2px 2px rgba(255, 255, 255, 0.8),
+    0 6px 18px rgba(20, 105, 132, 0.08);
+  transition:
+    max-width 0.3s ease,
+    padding 0.3s ease,
+    box-shadow 0.3s ease,
+    border-radius 0.3s ease;
+}
+
+.compact .pill {
+  max-width: 1080px;
+  padding: 8px 8px 8px 20px;
+  box-shadow:
+    inset 0 -1px 0.5px rgba(106, 168, 187, 0.3),
+    inset 0 2px 2px rgba(255, 255, 255, 0.8),
+    0 12px 30px rgba(6, 58, 80, 0.16);
 }
 
 .bar {
@@ -28,93 +50,277 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  padding: 8px 8px 8px 22px;
 }
 
 .logo {
   display: inline-flex;
+  align-items: center;
+  gap: 12px;
   flex: 0 0 auto;
+  min-height: 44px;
+  border-radius: 8px;
+  text-decoration: none;
 }
 
-.logo img {
-  width: auto;
-  height: 46px;
+.logoMark {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  transition:
+    width 0.3s ease,
+    height 0.3s ease;
+}
+
+.wordmark {
+  color: var(--color-petrol);
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  line-height: 1;
+  white-space: nowrap;
+  transition: font-size 0.3s ease;
+}
+
+.compact .logoMark {
+  width: 38px;
+  height: 38px;
+}
+
+.compact .wordmark {
+  font-size: 16px;
 }
 
 .nav {
   display: flex;
   align-items: center;
-  gap: 2px;
-  font-size: var(--fs-small);
+  gap: 32px;
 }
 
 .link {
-  padding: 8px 14px;
-  border-radius: var(--radius-pill);
-  color: var(--text-strong);
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: var(--text-muted);
+  font-size: 18px;
   font-weight: 500;
+  line-height: 1;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  white-space: nowrap;
+  border-radius: 8px;
+  transition: color 0.3s ease;
 }
 
-.link:hover {
-  background: var(--color-aqua-soft);
+.link {
+  position: relative;
 }
 
-.active {
-  background: var(--color-aqua);
+.link::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  bottom: 6px;
+  left: 0;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transition: transform 0.3s ease;
+}
+
+.link:hover,
+.link.active {
+  color: var(--color-petrol);
+}
+
+.link.active::after {
+  transform: scaleX(1);
+}
+
+.ctaButton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  flex: 0 0 auto;
+  min-height: 52px;
+  padding: 0 26px;
+  border: 1px solid rgba(19, 134, 182, 0.4);
+  border-radius: 100px;
+  background: linear-gradient(#11729b, var(--color-petrol));
+  color: var(--color-white);
+  font-size: 17px;
   font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow:
+    inset 0 -1px 0.5px #032736,
+    inset 0 1px 0.5px rgba(81, 203, 255, 0.5);
+  transition:
+    transform 0.3s ease,
+    min-height 0.3s ease;
+}
+
+.ctaButton:hover {
+  transform: translateY(-2px);
+}
+
+.compact .ctaButton {
+  min-height: 44px;
 }
 
 .burger {
   display: none;
   align-items: center;
   justify-content: center;
+  flex: 0 0 auto;
   width: 46px;
   height: 46px;
   border: 1px solid var(--color-border);
   border-radius: 50%;
   background: var(--color-white);
-  color: var(--text-strong);
+  color: var(--color-petrol);
   cursor: pointer;
 }
 
 .mobile {
   display: flex;
   flex-direction: column;
-  padding: 0 22px 20px;
-  font-size: 1.0625rem;
+  gap: 2px;
+  margin-top: 12px;
+  padding: 12px 6px 0;
+  border-top: 1px solid var(--color-aqua);
 }
 
 .mobileLink {
-  padding: 12px 6px;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 10px 6px;
   border-bottom: 1px solid var(--color-aqua);
-  color: var(--text-strong);
+  border-radius: 8px;
+  color: var(--text-muted);
+  font-size: 18px;
   font-weight: 500;
   text-decoration: none;
+  transition: color 0.3s ease;
 }
 
-.mobileActive {
+.mobileLink:hover,
+.mobileLink.active {
+  color: var(--color-petrol);
+}
+
+.mobileLink.active {
+  gap: 10px;
   font-weight: 600;
 }
 
-.mobileCta {
-  margin-top: 16px;
+.mobileLink.active::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  flex: 0 0 auto;
+  border-radius: 50%;
+  background: var(--color-accent);
 }
 
-@media (max-width: 900px) {
+.mobileCta {
+  width: 100%;
+  min-height: 52px;
+  margin-top: 12px;
+}
+
+.logo:focus-visible,
+.link:focus-visible,
+.ctaButton:focus-visible,
+.burger:focus-visible,
+.mobileLink:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1060px) and (min-width: 861px) {
+  .bar {
+    gap: 12px;
+  }
+
+  .logoMark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wordmark {
+    font-size: 15px;
+  }
+
+  .nav {
+    gap: 16px;
+  }
+
+  .link {
+    font-size: 16px;
+  }
+
+  .ctaButton {
+    padding: 0 18px;
+    font-size: 15px;
+  }
+}
+
+@media (max-width: 860px) {
+  .logoMark {
+    width: 40px;
+    height: 40px;
+  }
+
+  .wordmark {
+    font-size: 16px;
+  }
+
   .nav,
-  .cta {
+  .desktopCta {
     display: none;
   }
 
   .burger {
     display: inline-flex;
   }
+
+  .expanded .pill {
+    padding: 14px 14px 18px 20px;
+    border-radius: 28px;
+  }
 }
 
-@media (min-width: 901px) {
+@media (max-width: 380px) {
+  .wordmark,
+  .compact .wordmark {
+    font-size: 14px;
+    letter-spacing: 0.1em;
+  }
+}
+
+@media (max-width: 320px) {
+  .wordmark {
+    display: none;
+  }
+}
+
+@media (min-width: 861px) {
   .mobile {
     display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header,
+  .pill,
+  .logoMark,
+  .wordmark,
+  .link,
+  .ctaButton,
+  .mobileLink {
+    transition: none;
   }
 }

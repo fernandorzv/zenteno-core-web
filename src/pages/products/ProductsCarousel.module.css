@@ -1,0 +1,317 @@
+.carousel {
+  margin-top: 24px;
+}
+
+/* Route stops (Modernización): numbered circles joined by a line. */
+.route {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.route .chipWrap {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-start;
+}
+
+.route .chipWrap:not(:first-of-type) {
+  flex: 1 1 auto;
+}
+
+.line {
+  flex: 1 1 auto;
+  height: 2px;
+  margin: 17px 6px 0;
+  border-radius: 2px;
+  background: var(--color-border);
+  transition: background-color 0.3s ease;
+}
+
+.lineOn {
+  background: var(--color-accent);
+}
+
+.stop {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--text-muted);
+  font: 600 0.75rem var(--font-sans);
+  cursor: pointer;
+}
+
+.stopNum {
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--text-highlight);
+  font: 500 0.6875rem var(--font-mono);
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.stop.selected {
+  color: var(--text-strong);
+}
+
+.stop.selected .stopNum {
+  border-color: var(--color-petrol);
+  background: var(--color-petrol);
+  color: var(--text-on-dark);
+  box-shadow: 0 0 0 5px var(--color-aqua);
+}
+
+.stop.done .stopNum {
+  border-color: var(--color-accent);
+  color: var(--text-strong);
+}
+
+/* Goal chips (Productividad): wrapped so all of them are visible. */
+.goals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 6px;
+  margin-bottom: 14px;
+}
+
+.chipsHeading {
+  flex: 0 0 100%;
+  color: var(--text-highlight);
+  font: 500 0.65625rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.chip {
+  min-height: 34px;
+  padding: 0 12px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  background: var(--color-white);
+  color: var(--text-strong);
+  font: 600 0.78125rem var(--font-sans);
+  cursor: pointer;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.chip.selected {
+  border-color: var(--color-petrol);
+  background: var(--color-petrol);
+  color: var(--text-on-dark);
+}
+
+/* Track: one card at a time, the next one peeking from the right. */
+.stage {
+  position: relative;
+}
+
+.track {
+  display: flex;
+  gap: 12px;
+  margin-inline: calc(var(--carousel-bleed, 20px) * -1);
+  padding: 4px var(--carousel-bleed, 20px) 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-padding-inline: var(--carousel-bleed, 20px);
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+/* Lets the last card snap to the start like the others, so the arrow never covers it. */
+.track::after {
+  flex: 0 0 calc(100% - min(86%, 520px) - 24px);
+  content: '';
+}
+
+.card {
+  /* Contains absolutely positioned bits (screen-reader text) inside the
+     scroller; otherwise they escape the track and widen the page. */
+  position: relative;
+  flex: 0 0 min(86%, 520px);
+  padding: 1px;
+  border-radius: 24px;
+  background: var(--border-fade);
+  scroll-snap-align: start;
+}
+
+.cardInner {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 18px 16px;
+  border-radius: 23px;
+  background: var(--card-surface, var(--surface-stage));
+  box-shadow: var(--card-shadow, none);
+}
+
+/* Neighbours show only their frame until they become active. */
+.card:not(.active) .cardInner > * {
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+/* Small phones: keep the goal chips on two rows. */
+@media (max-width: 380px) {
+  .goals {
+    gap: 6px 5px;
+  }
+
+  .chip {
+    min-height: 32px;
+    padding: 0 10px;
+    font-size: 0.71875rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .active .cardInner > * {
+    animation: rise 0.45s ease both;
+  }
+
+  .active .cardInner > :nth-child(2) {
+    animation-delay: 0.05s;
+  }
+
+  .active .cardInner > :nth-child(3) {
+    animation-delay: 0.1s;
+  }
+
+  .active .cardInner > :nth-child(4) {
+    animation-delay: 0.15s;
+  }
+
+  .active .cardInner > :nth-child(5) {
+    animation-delay: 0.2s;
+  }
+
+  /* Product cards: step by step, like the home carousel. Each beat appears
+     top to bottom while its connector draws, then the result pops. */
+  .cardInner > ol > li {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  .cardInner > ol > li::after {
+    transform: scaleY(0);
+    transform-origin: top;
+  }
+
+  .active .cardInner > ol {
+    animation: none;
+  }
+
+  .active .cardInner > ol > li {
+    animation: beatIn 0.45s ease forwards;
+  }
+
+  .active .cardInner > ol > li::after {
+    animation: drawY 0.5s ease forwards;
+  }
+
+  .active .cardInner > ol > li:nth-child(1) {
+    animation-delay: 0.05s;
+  }
+
+  .active .cardInner > ol > li:nth-child(1)::after {
+    animation-delay: 0.35s;
+  }
+
+  .active .cardInner > ol > li:nth-child(2) {
+    animation-delay: 0.55s;
+  }
+
+  .active .cardInner > ol > li:nth-child(2)::after {
+    animation-delay: 0.85s;
+  }
+
+  .active .cardInner > ol > li:nth-child(3) {
+    animation-delay: 1.05s;
+  }
+
+  .active .cardInner > ol > li:nth-child(3) > :first-child {
+    animation: pop 0.5s 1.15s ease;
+  }
+
+  .active .cardInner > ol + :nth-child(2) {
+    animation-delay: 1.3s;
+  }
+}
+
+@keyframes beatIn {
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes drawY {
+  to {
+    transform: scaleY(1);
+  }
+}
+
+@keyframes pop {
+  50% {
+    transform: scale(1.15);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+.peek {
+  position: absolute;
+  top: calc(50% - 36px);
+  right: -6px;
+  z-index: 2;
+  display: grid;
+  width: 44px;
+  height: 44px;
+  place-items: center;
+  border: 1px solid var(--color-border);
+  border-radius: 50%;
+  background: var(--color-white);
+  color: var(--text-strong);
+  box-shadow: var(--shadow-card-soft);
+  cursor: pointer;
+}
+
+.peek svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

@@ -7,19 +7,26 @@ import { NotFoundPage } from './pages/NotFoundPage'
 import { ProductsPage } from './pages/products/ProductsPage'
 import { ServicesPage } from './pages/services/ServicesPage'
 
+/** The route tree, shared by the browser app and the prerender step. */
+export function AppRoutes() {
+  return (
+    <Routes>
+      <Route element={<Layout />}>
+        <Route index element={<HomePage />} />
+        <Route path="productos" element={<ProductsPage />} />
+        <Route path="servicios" element={<ServicesPage />} />
+        <Route path="nosotros" element={<AboutPage />} />
+        <Route path="contacto" element={<ContactPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
+    </Routes>
+  )
+}
+
 function App() {
   return (
     <BrowserRouter>
-      <Routes>
-        <Route element={<Layout />}>
-          <Route index element={<HomePage />} />
-          <Route path="productos" element={<ProductsPage />} />
-          <Route path="servicios" element={<ServicesPage />} />
-          <Route path="nosotros" element={<AboutPage />} />
-          <Route path="contacto" element={<ContactPage />} />
-          <Route path="*" element={<NotFoundPage />} />
-        </Route>
-      </Routes>
+      <AppRoutes />
     </BrowserRouter>
   )
 }

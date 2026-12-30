@@ -1,0 +1,293 @@
+/* Mission card */
+.head {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  align-items: center;
+  gap: 14px;
+}
+
+/* Same tile for every icon, so all cards start identically. */
+.iconTile {
+  display: grid;
+  width: 56px;
+  height: 56px;
+  place-items: center;
+  border: 1px solid var(--border-card-soft);
+  border-radius: 16px;
+  background: var(--color-white);
+}
+
+.headText {
+  min-width: 0;
+}
+
+.eyebrow {
+  color: var(--text-muted);
+  font: 500 var(--fs-label) var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.name {
+  margin-top: 4px;
+  white-space: nowrap;
+  color: var(--text-strong);
+  font-size: 1.625rem;
+  font-weight: 500;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+}
+
+.hook {
+  min-height: calc(2 * 1.3em);
+  margin-top: 14px;
+  color: var(--text-strong);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.audience {
+  display: inline-block;
+  align-self: flex-start;
+  margin-top: 12px;
+  padding: 5px 12px;
+  border-radius: var(--radius-pill);
+  background: var(--color-aqua);
+  color: var(--text-strong);
+  font-size: 0.8125rem;
+  font-weight: 500;
+}
+
+.summary {
+  margin-top: 10px;
+  color: var(--text-muted);
+  font-size: 0.9375rem;
+}
+
+/* Product card: today → product → result */
+.beats {
+  display: grid;
+  /* Product and result share a row height; the question row is 30% shorter. */
+  grid-template-rows: 0.7fr 1fr 1fr;
+  margin: 0 0 14px;
+  padding: 0;
+  list-style: none;
+}
+
+.beat {
+  position: relative;
+  display: grid;
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: 12px;
+  padding-bottom: 14px;
+}
+
+.beat:last-child {
+  padding-bottom: 0;
+}
+
+.beat:not(:last-child)::after {
+  content: '';
+  position: absolute;
+  top: 36px;
+  bottom: 4px;
+  left: 15px;
+  width: 2px;
+  border-radius: 2px;
+}
+
+.today::after {
+  background: repeating-linear-gradient(
+    var(--step-muted-line) 0 5px,
+    transparent 5px 10px
+  );
+}
+
+.action::after {
+  background: linear-gradient(var(--color-petrol), var(--status-ok));
+}
+
+.node {
+  display: grid;
+  width: 32px;
+  height: 32px;
+  place-items: center;
+  border-radius: 50%;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.node img {
+  display: block;
+  width: 28px;
+  height: 28px;
+}
+
+.node svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.today .node {
+  border: 1px solid var(--step-muted-line);
+  background: var(--step-muted-bg);
+  color: var(--step-muted);
+}
+
+.action .node {
+  border: 1px solid var(--border-card-soft);
+  background: var(--color-white);
+  box-shadow: 0 0 0 4px var(--color-aqua);
+}
+
+.result .node {
+  background: var(--status-ok);
+  color: var(--text-on-dark);
+  box-shadow: 0 0 0 4px var(--status-ok-bg);
+}
+
+.kicker {
+  padding-top: 2px;
+  font: 500 0.65625rem var(--font-mono);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* No kicker for "today": the "!" already says it. */
+.today .text {
+  padding-top: 5px;
+}
+
+.today .text {
+  color: var(--step-muted);
+}
+
+.action .kicker {
+  color: var(--text-highlight);
+}
+
+.result .kicker {
+  color: var(--status-ok);
+}
+
+.text {
+  margin-top: 2px;
+  font-size: 0.9375rem;
+  line-height: 1.35;
+}
+
+.product {
+  color: var(--text-strong);
+  font-size: 1.0625rem;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.productRow {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 6px;
+}
+
+.productRow .product {
+  white-space: nowrap;
+}
+
+.resultBox {
+  margin: -4px 0 0 -4px;
+  padding: 7px 12px 10px;
+  border: 1px solid var(--status-ok-ring);
+  border-radius: 16px;
+  background: var(--status-ok-bg);
+}
+
+.result .text {
+  min-height: calc(3 * 1.25em);
+  color: var(--color-petrol-deep);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+}
+
+.type {
+  display: inline-flex;
+  min-height: 28px;
+  align-items: center;
+  gap: 5px;
+  padding: 0 10px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-aqua);
+  color: var(--text-strong);
+  font: 600 0.75rem var(--font-sans);
+  cursor: pointer;
+}
+
+.info {
+  color: var(--text-highlight);
+  font-weight: 500;
+}
+
+.status {
+  padding: 1px 8px;
+  border-radius: var(--radius-pill);
+  font: 500 0.625rem var(--font-mono);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.soon {
+  border: 1px solid var(--color-border);
+  color: var(--text-muted);
+}
+
+.beta {
+  background: var(--color-accent);
+  color: var(--color-petrol-deep);
+}
+
+.cta {
+  display: flex;
+  width: 100%;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: auto;
+  padding: 0 18px;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: var(--color-petrol);
+  color: var(--text-on-dark);
+  font: 600 0.9375rem var(--font-sans);
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.typeText {
+  margin-top: 6px;
+  color: var(--text-muted);
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
+.typeText strong {
+  color: var(--text-strong);
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}

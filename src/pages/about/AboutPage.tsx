@@ -1,66 +1,99 @@
 import { Button } from '../../components/Button'
-import { Card } from '../../components/Card'
+import { Icon } from '../../components/Icon'
+import { Reveal } from '../../components/Reveal'
 import { Section } from '../../components/Section'
 import { SectionHeading } from '../../components/SectionHeading'
-import { TagList } from '../../components/TagList'
-import { about, contact, founder, movements, pageIntros } from '../../data/site'
-import { useDocumentTitle } from '../../hooks/useDocumentTitle'
-import { PageIntro } from '../../layout/PageIntro'
+import {
+  aboutCta,
+  aboutMethod,
+  aboutStory,
+  aboutValues,
+  movements,
+} from '../../data/site'
+import { AboutHero } from './AboutHero'
+import { CtaSection } from '../home/CtaSection'
 import styles from './AboutPage.module.css'
 
 export function AboutPage() {
-  useDocumentTitle('Nosotros')
-
   return (
     <>
-      <PageIntro {...pageIntros.nosotros} />
+      <AboutHero />
 
-      <Section label="Quiénes somos">
-        <p className={styles.statement}>{about.statement}</p>
+      <Section tone="white" labelledBy="story-title">
+        <Reveal className={styles.story}>
+          <SectionHeading id="story-title" label={aboutStory.label}>
+            {aboutStory.title}
+          </SectionHeading>
+          {aboutStory.paragraphs.map((paragraph) => (
+            <p key={paragraph} className={styles.storyParagraph}>
+              {paragraph}
+            </p>
+          ))}
+        </Reveal>
       </Section>
 
-      <Section tone="aqua" labelledBy="founder-title">
-        <Card as="div" className={styles.founder}>
-          {/* TODO: replace with the founder's photo. */}
-          <div className={styles.photo} aria-hidden="true">
-            Foto del fundador
-          </div>
-          <div className={styles.founderBody}>
-            <p className={styles.label}>Fundador</p>
-            <h2 id="founder-title" className={styles.name}>
-              {founder.name}
-            </h2>
-            <p className={styles.role}>{founder.role}</p>
-            <p className={styles.bio}>{founder.bio}</p>
-            <TagList tags={founder.skills} label="Especialidades" />
-            {contact.linkedin && (
-              <div className={styles.linkedin}>
-                <Button href={contact.linkedin} variant="secondary">
-                  LinkedIn
-                </Button>
-              </div>
-            )}
-          </div>
-        </Card>
-      </Section>
+      <Section tone="white" labelledBy="values-title">
+        <Reveal className={styles.valuesHead}>
+          <SectionHeading id="values-title" label={aboutValues.label}>
+            {aboutValues.title}
+          </SectionHeading>
+          <p className={styles.valuesLead}>{aboutValues.text}</p>
+        </Reveal>
 
-      <Section labelledBy="method-title">
-        <SectionHeading id="method-title" label="Método">
-          Cómo trabajamos
-        </SectionHeading>
-        <ol className={styles.timeline}>
-          {movements.map((movement, index) => (
-            <li key={movement.name} className={styles.stage}>
-              <span className={styles.node} aria-hidden="true" />
-              <span className={styles.number}>
-                {String(index + 1).padStart(2, '0')}
-              </span>
-              <h3 className={styles.stageName}>{movement.name}</h3>
-              <p className={styles.stageLine}>{movement.line}</p>
+        <ul className={styles.valuesGrid}>
+          {aboutValues.items.map((item, index) => (
+            <li key={item.title} className={styles.valueItem}>
+              <Reveal
+                delay={(index % 3) as 0 | 1 | 2}
+                className={styles.valueInner}
+              >
+                <span className={styles.valueCircle} aria-hidden="true">
+                  <Icon name={item.icon} size={28} />
+                </span>
+                <div className={styles.valueBody}>
+                  <h3 className={styles.valueTitle}>{item.title}</h3>
+                  <p className={styles.valueText}>{item.description}</p>
+                </div>
+              </Reveal>
             </li>
           ))}
-        </ol>
+        </ul>
       </Section>
+
+      <Section tone="white" labelledBy="method-title">
+        <div className={styles.methodGrid}>
+          <div className={styles.methodSticky}>
+            <SectionHeading id="method-title" label={aboutMethod.label}>
+              {aboutMethod.title}
+            </SectionHeading>
+            <p className={styles.methodText}>{aboutMethod.text}</p>
+            <div className={styles.methodAction}>
+              <Button to={aboutMethod.to}>{aboutMethod.cta}</Button>
+            </div>
+          </div>
+
+          <ol className={styles.methodList}>
+            {movements.map((movement, index) => (
+              <li key={movement.name} className={styles.methodItem}>
+                <Reveal
+                  delay={(index % 3) as 0 | 1 | 2}
+                  className={styles.methodCard}
+                >
+                  <span className={styles.methodNumber} aria-hidden="true">
+                    {String(index + 1).padStart(2, '0')}
+                  </span>
+                  <div className={styles.methodCardBody}>
+                    <h3 className={styles.methodName}>{movement.name}</h3>
+                    <p className={styles.methodLine}>{movement.line}</p>
+                  </div>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </Section>
+
+      <CtaSection content={aboutCta} />
     </>
   )
 }

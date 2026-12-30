@@ -31,6 +31,12 @@ const paths = {
       <path d="M6 19h6" />
     </>
   ),
+  eye: (
+    <>
+      <circle cx="12" cy="12" r="3" />
+      <path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12z" />
+    </>
+  ),
   flow: (
     <>
       <circle cx="5" cy="6" r="2" />
@@ -45,6 +51,7 @@ const paths = {
       <path d="M11 12l9-9M17 6l3 3M15 8l2 2" />
     </>
   ),
+  list: <path d="M4 6h16M4 12h10M4 18h6" />,
   menu: <path d="M4 7h16M4 12h16M4 17h16" />,
   monitor: (
     <>

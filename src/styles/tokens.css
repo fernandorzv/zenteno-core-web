@@ -36,6 +36,173 @@
   --glass-bg: rgb(255 255 255 / 7%);
   --glass-bg-hover: rgb(255 255 255 / 10%);
   --glass-border: rgb(255 255 255 / 12%);
+  --surface-visual: rgb(4 42 58 / 65%);
+  --border-divider: rgb(194 213 219 / 60%);
+  --border-fade: linear-gradient(
+    180deg,
+    var(--color-border) 0%,
+    rgb(194 213 219 / 0%) 100%
+  );
+  --surface-stage: linear-gradient(
+    180deg,
+    var(--color-white) 0%,
+    var(--color-aqua-soft) 100%
+  );
+  --halo-accent: 0 0 0 8px rgb(51 184 225 / 12%);
+
+  /* Effects */
+  --overlay-cyan: linear-gradient(rgb(54 235 255 / 88%), rgb(42 178 193 / 40%));
+  --border-glow: linear-gradient(rgb(255 255 255 / 22%), rgb(255 255 255 / 0%));
+  --gradient-illustration: radial-gradient(
+    80% 100% at 75% 10%,
+    #7fe0ee,
+    #1b8aa6 45%,
+    var(--color-petrol)
+  );
+
+  /* Transformation card (home) */
+  --text-highlight: #11729b;
+  --status-ok: #1a7f45;
+  --status-ok-bg: #e8f6ee;
+  --status-ok-ring: #bfe3cc;
+  --step-muted: #5f777f;
+  --step-muted-bg: #f1f4f5;
+  --step-muted-line: #c9d4d8;
+  --border-card-soft: #dce8ec;
+  --shadow-card-soft: 0 10px 30px rgb(6 58 80 / 8%);
+
+  /* Footer: petrol card with grain and a faint planet horizon. */
+  --surface-footer:
+    var(--texture-noise),
+    radial-gradient(
+      120% 90% at 85% 0%,
+      #0b4d68 0%,
+      var(--color-petrol-deep) 70%
+    );
+  --footer-horizon-line: rgb(191 243 255 / 55%);
+  --footer-horizon-glow: rgb(51 184 225 / 16%);
+  --footer-horizon-shadow: rgb(51 184 225 / 22%);
+
+  /* Home hero: dark petrol background with the orbital system. */
+  --hero-base: #031d28;
+  --hero-line: #7fd3ea;
+  --hero-bright: #bff3ff;
+  --hero-glass-fill: rgb(127 211 234 / 6%);
+  --hero-glass-stroke: rgb(191 243 255 / 22%);
+  --hero-scrim-strong: rgb(2 20 28 / 72%);
+  --hero-scrim-soft: rgb(2 20 28 / 40%);
+  --hero-scrim-strong-phone: rgb(2 20 28 / 60%);
+  --hero-scrim-soft-phone: rgb(2 20 28 / 30%);
+  --hero-glow:
+    radial-gradient(
+      circle 520px at 76% 50%,
+      rgb(22 99 120 / 80%),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 560px at 8% 100%,
+      rgb(12 80 106 / 85%),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 360px at 42% 52%,
+      rgb(15 90 112 / 30%),
+      transparent 70%
+    ),
+    radial-gradient(130% 110% at 50% 45%, #042a3a 0%, #02141c 80%);
+  --hero-glow-phone:
+    radial-gradient(
+      circle 300px at 88% 6%,
+      rgb(22 99 120 / 90%),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 360px at 8% 96%,
+      rgb(12 80 106 / 85%),
+      transparent 72%
+    ),
+    radial-gradient(
+      circle 220px at 45% 48%,
+      rgb(15 90 112 / 30%),
+      transparent 70%
+    ),
+    radial-gradient(140% 110% at 50% 45%, #042a3a 0%, #02141c 82%);
+  --glass-button-bg: rgb(255 255 255 / 8%);
+  --glass-button-bg-hover: rgb(255 255 255 / 14%);
+  --glass-button-border: rgb(255 255 255 / 22%);
+  --texture-noise: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .05 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
+
+  /* Interior page headers: aqua mist with the data wave. */
+  --surface-intro:
+    radial-gradient(70% 90% at 85% 0%, rgb(191 243 255 / 60%), transparent 70%),
+    linear-gradient(180deg, #e4f4f6 0%, #eef8fa 100%);
+  --intro-dot: rgb(6 58 80 / 9%);
+  --intro-bokeh: rgb(51 184 225 / 30%);
+  --glass-light-bg: rgb(255 255 255 / 75%);
+
+  /* Closing CTA: radial core on deep petrol. */
+  --surface-cta: radial-gradient(
+    120% 100% at 75% 40%,
+    var(--color-petrol) 0%,
+    var(--hero-base) 60%,
+    #02141c 100%
+  );
+  --cta-ring: rgb(191 243 255 / 35%);
+  --cta-ring-soft: rgb(191 243 255 / 10%);
+  --cta-glow: rgb(51 184 225 / 50%);
+  --cta-glow-soft: rgb(51 184 225 / 30%);
+
+  /* Docking illustration (home, "Sin empezar de cero"). Named by value. */
+  --dock-042a3a: #042a3a;
+  --dock-05293a: #05293a;
+  --dock-06222f: #06222f;
+  --dock-062f40: #062f40;
+  --dock-063a50: #063a50;
+  --dock-0a3446: #0a3446;
+  --dock-0b3446: #0b3446;
+  --dock-0b3c55: #0b3c55;
+  --dock-0b4d68: #0b4d68;
+  --dock-0d4a62: #0d4a62;
+  --dock-0f4d66: #0f4d66;
+  --dock-123f51: #123f51;
+  --dock-1b5064: #1b5064;
+  --dock-1b8aa6: #1b8aa6;
+  --dock-1d6f8c: #1d6f8c;
+  --dock-1e5a6e: #1e5a6e;
+  --dock-1f5a6e: #1f5a6e;
+  --dock-1f6f92: #1f6f92;
+  --dock-2b6275: #2b6275;
+  --dock-33b8e1: #33b8e1;
+  --dock-3f6f80: #3f6f80;
+  --dock-4d7d8d: #4d7d8d;
+  --dock-5d8796: #5d8796;
+  --dock-5ee0a0: #5ee0a0;
+  --dock-5f7d88: #5f7d88;
+  --dock-5fd6f5: #5fd6f5;
+  --dock-7f9aa4: #7f9aa4;
+  --dock-7fd3ea: #7fd3ea;
+  --dock-7fe3ff: #7fe3ff;
+  --dock-9db6bf: #9db6bf;
+  --dock-9fc4cf: #9fc4cf;
+  --dock-b8cbd2: #b8cbd2;
+  --dock-bff3ff: #bff3ff;
+  --dock-c7d7dc: #c7d7dc;
+  --dock-c9d9de: #c9d9de;
+  --dock-cfefff: #cfefff;
+  --dock-d6e5ea: #d6e5ea;
+  --dock-e3eef2: #e3eef2;
+  --dock-e8f1f4: #e8f1f4;
+  --dock-e9fbff: #e9fbff;
+  --dock-f4fafb: #f4fafb;
+  --dock-ffffff: #ffffff;
+  --dock-ffb13b: #ffb13b;
+  --dock-ffd66b: #ffd66b;
+  --dock-fff3c4: #fff3c4;
+  --dock-sun: rgb(191 243 255 / 22%);
+  --dock-shadow: rgb(6 58 80 / 16%);
+  --dock-glass-bg: rgb(255 255 255 / 9%);
+  --dock-glass-border: rgb(255 255 255 / 16%);
+  --dock-ok-ring: rgb(94 224 160 / 18%);
 
   /* Typography */
   --font-sans: 'Inter Tight Variable', 'Inter Tight', system-ui, sans-serif;

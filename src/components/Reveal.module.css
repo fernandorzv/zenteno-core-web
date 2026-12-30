@@ -1,0 +1,33 @@
+.reveal {
+  opacity: 0;
+  transform: translateY(10%);
+  transition:
+    opacity 0.8s ease,
+    transform 0.8s ease;
+}
+
+.in {
+  opacity: 1;
+  transform: none;
+}
+
+.delay0 {
+  transition-delay: 0s;
+}
+
+.delay1 {
+  transition-delay: 0.15s;
+}
+
+.delay2 {
+  transition-delay: 0.3s;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .in {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
