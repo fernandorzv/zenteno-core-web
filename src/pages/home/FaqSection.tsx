@@ -3,16 +3,19 @@ import { Reveal } from '../../components/Reveal'
 import { Section } from '../../components/Section'
 import { SectionHeading } from '../../components/SectionHeading'
 import { faqIntro, faqs } from '../../data/site'
+import type { Faq } from '../../data/types'
 import styles from './FaqSection.module.css'
 
 type FaqSectionProps = {
   label?: string
   title?: string
+  items?: Faq[]
 }
 
 export function FaqSection({
   label = faqIntro.label,
   title = faqIntro.title,
+  items = faqs,
 }: FaqSectionProps) {
   return (
     <Section tone="white" labelledBy="faq-title">
@@ -31,7 +34,7 @@ export function FaqSection({
 
         {/* Native details/summary keeps the accordion keyboard accessible without JS. */}
         <Reveal delay={1} className={styles.list}>
-          {faqs.map((faq, index) => (
+          {items.map((faq, index) => (
             <details
               key={faq.question}
               className={styles.item}

@@ -48,6 +48,12 @@ export const pageMeta: PageMeta[] = [
     description:
       'Cuéntanos qué necesita tu empresa y te escribimos con un primer diagnóstico. Atendemos de forma remota en todo México, con base en Morelos.',
   },
+  {
+    path: '/privacidad',
+    title: 'Aviso de privacidad · Zenteno Core',
+    description:
+      'Cómo Zenteno Core recaba, usa y protege los datos personales que nos compartes, y cómo ejercer tus derechos ARCO.',
+  },
 ]
 
 export const notFoundMeta: PageMeta = {

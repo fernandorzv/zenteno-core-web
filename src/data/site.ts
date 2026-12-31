@@ -43,14 +43,14 @@ export const nav: NavItem[] = [
   { label: 'Contacto', to: '/contacto' },
 ]
 
-// TODO: confirm WhatsApp and the privacy notice before launch.
+// TODO: confirm WhatsApp before enabling it.
 export const contact: Contact = {
   email: 'contacto@zentenocore.com',
   whatsapp: null,
   coverage: 'Servicio remoto en todo México, con base en Morelos.',
   location: 'Morelos, México',
   linkedin: 'https://www.linkedin.com/company/zentenocore',
-  privacyNotice: null,
+  privacyNotice: '/privacidad',
 }
 
 export const footer: FooterContent = {
@@ -132,7 +132,7 @@ export const transform: TransformContent = {
       today: 'Te enteras de las fallas cuando ya pasaron.',
       action: 'Vigilamos tu tecnología cada mes.',
       result: 'Duermes tranquilo: te avisamos antes.',
-      products: 'Zenteno Mission Control y Sentinel',
+      products: 'Zenteno Mission Control',
     },
   ],
 }
@@ -543,7 +543,7 @@ export const contactPage: ContactPageContent = {
   hero: {
     label: 'Zenteno Core / Contacto',
     title: 'Hablemos',
-    text: 'Cuéntanos qué necesitas y te orientamos en minutos.',
+    text: 'Cuéntanos qué necesitas y te respondemos en menos de 24 horas hábiles.',
   },
   steps: [
     {
@@ -557,6 +557,8 @@ export const contactPage: ContactPageContent = {
     },
   ],
   directLead: '¿Prefieres escribirnos directo?',
+  privacyLead: 'Usamos tus datos solo para responderte. Consulta nuestro',
+  privacyCta: 'Aviso de privacidad',
   whatsappCta: 'Escríbenos por WhatsApp',
   faq: {
     label: 'Preguntas frecuentes',
@@ -639,4 +641,79 @@ export const guidedChat = {
   copy: 'Copiar resumen',
   copied: 'Copiado ✓',
   restart: 'Empezar de nuevo',
+}
+
+/** Preguntas de la página de contacto: las dudas de quien ya va a escribir. */
+export const contactFaqs: Faq[] = [
+  {
+    question: '¿Cuánto cuesta?',
+    answer:
+      'Depende de lo que necesites. En el diagnóstico entendemos tu empresa y te damos una propuesta clara, sin letras chiquitas.',
+  },
+  {
+    question: '¿Qué pasa después de que les escribo?',
+    answer:
+      'Te respondemos en menos de 24 horas hábiles para agendar el diagnóstico y, con lo que nos cuentes, te enviamos una propuesta clara.',
+  },
+  {
+    question: '¿Cuánto tarda en estar listo?',
+    answer:
+      'Depende del producto. Trabajamos por etapas, así que desde la primera entrega ves resultados.',
+  },
+  {
+    question: '¿Mis cuentas y mi información son mías?',
+    answer:
+      'Sí. Tu dominio, tus cuentas y tu información siempre quedan a tu nombre.',
+  },
+]
+
+export const privacyNotice = {
+  title: 'Aviso de privacidad',
+  updated: 'Última actualización: 30 de diciembre de 2026',
+  sections: [
+    {
+      title: 'Responsable',
+      paragraphs: [
+        'Fernando René Zenteno Vargas, quien opera bajo el nombre comercial Zenteno Core, con domicilio en Jiutepec, Morelos, México, es responsable del tratamiento de tus datos personales conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.',
+        'Contacto para cualquier tema de privacidad: contacto@zentenocore.com.',
+      ],
+    },
+    {
+      title: 'Datos que recabamos',
+      paragraphs: [
+        'Solo los que tú nos compartes al escribirnos por el asistente, por correo o por WhatsApp: nombre, empresa, correo electrónico, teléfono y la descripción de lo que necesitas. No recabamos datos personales sensibles.',
+      ],
+    },
+    {
+      title: 'Para qué los usamos',
+      paragraphs: [
+        'Para responder tu solicitud, agendar y realizar el diagnóstico, enviarte una propuesta y dar seguimiento a los servicios que contrates.',
+        'No usamos tus datos para fines distintos a estos ni los vendemos.',
+      ],
+    },
+    {
+      title: 'Con quién los compartimos',
+      paragraphs: [
+        'No compartimos tus datos con terceros, salvo con los proveedores que nos dan servicio de correo y alojamiento para poder operar, o cuando una autoridad competente lo requiera.',
+      ],
+    },
+    {
+      title: 'Tus derechos (ARCO)',
+      paragraphs: [
+        'Puedes acceder a tus datos, rectificarlos, cancelarlos u oponerte a su uso, así como revocar tu consentimiento, escribiendo a contacto@zentenocore.com con tu nombre y tu solicitud. Te respondemos en un máximo de 20 días hábiles.',
+      ],
+    },
+    {
+      title: 'Cookies y medición',
+      paragraphs: [
+        'Este sitio no usa cookies de publicidad. Si en el futuro agregamos herramientas de medición, lo indicaremos aquí.',
+      ],
+    },
+    {
+      title: 'Cambios a este aviso',
+      paragraphs: [
+        'Cualquier cambio se publicará en esta misma página, con su fecha de actualización.',
+      ],
+    },
+  ],
 }

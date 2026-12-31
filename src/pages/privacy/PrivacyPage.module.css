@@ -1,0 +1,27 @@
+.wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  max-width: 760px;
+  padding-top: var(--header-offset);
+}
+
+.updated {
+  font-size: 0.9rem;
+  opacity: 0.75;
+}
+
+.block {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.heading {
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+
+.text {
+  line-height: 1.6;
+}

@@ -163,6 +163,8 @@ export type ContactPageContent = {
   /** What happens after the chat, shown beside it on desktop. */
   steps: { title: string; text: string }[]
   directLead: string
+  privacyLead: string
+  privacyCta: string
   whatsappCta: string
   faq: {
     label: string

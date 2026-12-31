@@ -1,6 +1,7 @@
 import { GuidedChat } from '../../assistant/GuidedChat'
 import { Reveal } from '../../components/Reveal'
-import { assistant, contact, contactPage } from '../../data/site'
+import { Link } from 'react-router'
+import { assistant, contact, contactFaqs, contactPage } from '../../data/site'
 import { FaqSection } from '../home/FaqSection'
 import markWhite from '../../assets/zenteno-core-mark-white.png'
 import styles from './ContactPage.module.css'
@@ -66,11 +67,24 @@ export function ContactPage() {
                 {contactPage.whatsappCta}
               </a>
             )}
+            {contact.privacyNotice && (
+              <p className={styles.direct}>
+                {contactPage.privacyLead}{' '}
+                <Link to={contact.privacyNotice} className={styles.directLink}>
+                  {contactPage.privacyCta}
+                </Link>
+                .
+              </p>
+            )}
           </div>
         </div>
       </section>
 
-      <FaqSection label={contactPage.faq.label} title={contactPage.faq.title} />
+      <FaqSection
+        label={contactPage.faq.label}
+        title={contactPage.faq.title}
+        items={contactFaqs}
+      />
     </>
   )
 }
